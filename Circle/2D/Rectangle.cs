@@ -1,18 +1,24 @@
-namespace Circle;
+namespace Circle._2D;
 
-public class Rectangle : Base2DObjects
+public class Rectangle : Base2DObjects, IObjekt2D
 {
     private double _length;
     private double _width;
+
+    public Rectangle(double length, double width)
+    {
+        Length = length;
+        Width = width;
+    }
 
     public double Length
     {
         get => _length;
         set
         {
-            UpdateArea();
-            UpdateCircumference();
             _length = value;
+            CalculateArea();
+            CalculateCircumference();
         }
     }
 
@@ -21,19 +27,21 @@ public class Rectangle : Base2DObjects
         get => _width;
         set
         {
-            UpdateArea();
-            UpdateCircumference();
             _width = value;
+            CalculateArea();
+            CalculateCircumference();
         }
     }
 
-    private void UpdateArea()
+    public double CalculateArea()
     {
         Area = Length * Width;
+        return Area;
     }
 
-    private void UpdateCircumference()
+    public double CalculateCircumference()
     {
         Circumference = 2 * (Length + Width);
+        return Circumference;
     }
 }

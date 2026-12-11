@@ -1,4 +1,4 @@
-namespace Circle;
+namespace Circle._2D;
 
 public class Base2DObjects
 {
