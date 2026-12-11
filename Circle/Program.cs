@@ -18,6 +18,7 @@ class Program
 
         var bodies = new List<IObjekt3D>();
         bodies.Add(new Wuerfel(3));
+        bodies.Add(new Quader(2, 3, 4));
 
         foreach (var body in bodies)
         {
